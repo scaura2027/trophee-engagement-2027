@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/@softr/sdk/schema/softr.schema.json",
+  "auth": {
+    "routes": {
+      "login": { "path": "/login", "redirectParam": "redirect" },
+      "resetPassword": { "path": "/reset-password", "tokenParam": "token" },
+      "acceptInvitation": null,
+      "magicLink": null,
+      "sso": null
+    },
+    "guard": {
+      "unauthenticated": "/login",
+      "alreadyAuthenticated": "/administration",
+      "forbidden": { "strategy": "throw" }
+    }
+  },
+  "logo": {
+    "source": "image",
+    "icon": "trophy",
+    "image": {
+      "square": { "onLight": "/logo-trophee.png" },
+      "horizontal": { "onLight": "/logo-trophee.png" }
+    }
+  },
+  "seo": { "enabled": true }
+}

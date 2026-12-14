@@ -1,0 +1,1 @@
+import{Zr as e,vr as t,yn as n}from"./index-DJN0T_QD.js";import{t as r}from"./AuthShell-C3tsxBoG.js";import{n as i,t as a}from"./navigation-progress-DeGNSGTa.js";var o=e();function s(){let e=n.useLoaderData();return(0,o.jsxs)(o.Fragment,{children:[(0,o.jsx)(a,{}),(0,o.jsx)(r,{children:(0,o.jsx)(t,{value:e,children:(0,o.jsx)(i,{})})})]})}export{s as component};

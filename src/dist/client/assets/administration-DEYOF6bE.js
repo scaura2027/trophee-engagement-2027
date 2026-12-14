@@ -1,0 +1,1 @@
+import{t as e}from"./empty-state-BBkgVqlE.js";import{Zr as t}from"./index-DJN0T_QD.js";var n=t(),r=()=>(0,n.jsx)(e,{title:`Impossible de charger les dépôts`,description:`Rechargez la page dans un instant.`});export{r as errorComponent};

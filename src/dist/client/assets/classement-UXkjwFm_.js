@@ -1,0 +1,1 @@
+import{t as e}from"./empty-state-BBkgVqlE.js";import{Or as t,Zr as n,kr as r,wr as i}from"./index-DJN0T_QD.js";var a=n();t({type:i([`club`,`manifestation`]),id:r(),name:r()});var o=()=>(0,a.jsx)(e,{title:`Classement indisponible`,description:`Le classement n'a pas pu être chargé. Réessayez dans un instant.`});export{o as errorComponent};

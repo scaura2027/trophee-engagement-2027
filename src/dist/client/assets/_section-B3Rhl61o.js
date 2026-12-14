@@ -1,0 +1,1 @@
+import{Zr as e,zr as t}from"./index-DJN0T_QD.js";var n=e();function r(){return(0,n.jsx)(`div`,{className:`mx-auto w-full max-w-6xl px-4 py-8`,children:(0,n.jsx)(t,{})})}export{r as component};

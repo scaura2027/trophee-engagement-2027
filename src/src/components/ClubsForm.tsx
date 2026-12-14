@@ -1,0 +1,253 @@
+import { useEffect, useState } from 'react'
+import { useRouter } from '@tanstack/react-router'
+import { createServerFn, useServerFn } from '@tanstack/react-start'
+import { z } from 'zod'
+import { defineMutation, defineQuery } from '@softr/sdk'
+import { ds } from '@softr/sdk/server'
+import { toast } from 'sonner'
+import { Button } from '#/components/ui/button.tsx'
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '#/components/ui/dialog.tsx'
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '#/components/ui/field.tsx'
+import { Input } from '#/components/ui/input.tsx'
+import { Skeleton } from '#/components/ui/skeleton.tsx'
+
+/**
+ * Create or rename one club: its name is the only field the table has to fill in. Delete is the
+ * list's own row menu, through `deleteRecord`.
+ */
+
+const recordQuery = defineQuery({
+  id: 'formLoadClubs',
+  datasourceId: '629e8687-b347-4f49-ac99-6bd700a447a5',
+  fields: { nomDuClub: 'HkMRN' },
+  permissions: { userGroupTypes: ['LOGGED_IN_USERS'] },
+})
+
+const createMutation = defineMutation({
+  id: 'formCreateClubs',
+  datasourceId: '629e8687-b347-4f49-ac99-6bd700a447a5',
+  operation: 'create',
+  fields: { nomDuClub: 'HkMRN' },
+  permissions: { userGroupTypes: ['LOGGED_IN_USERS'] },
+})
+
+const updateMutation = defineMutation({
+  id: 'formUpdateClubs',
+  datasourceId: '629e8687-b347-4f49-ac99-6bd700a447a5',
+  operation: 'update',
+  fields: { nomDuClub: 'HkMRN' },
+  permissions: { userGroupTypes: ['LOGGED_IN_USERS'] },
+})
+
+const deleteMutation = defineMutation({
+  id: 'formDeleteClubs',
+  datasourceId: '629e8687-b347-4f49-ac99-6bd700a447a5',
+  operation: 'delete',
+  permissions: { userGroupTypes: ['LOGGED_IN_USERS'] },
+})
+
+export type ClubsFormValues = { nomDuClub: string }
+
+const NameSchema = z.object({
+  name: z.string().trim().min(1, 'Indiquez le nom du club'),
+})
+
+const loadName = createServerFn()
+  .validator(z.object({ recordId: z.string().min(1) }))
+  .handler(async ({ data }) => {
+    const record = await ds.get(recordQuery, { id: data.recordId })
+    return record === null ? null : (record.fields.nomDuClub ?? '')
+  })
+
+const createRecord = createServerFn({ method: 'POST' })
+  .validator(NameSchema)
+  .handler(async ({ data }) => {
+    return ds.create(createMutation, { data: { nomDuClub: data.name } })
+  })
+
+const updateRecord = createServerFn({ method: 'POST' })
+  .validator(NameSchema.extend({ recordId: z.string().min(1) }))
+  .handler(async ({ data }) => {
+    return ds.update(updateMutation, {
+      id: data.recordId,
+      data: { nomDuClub: data.name },
+    })
+  })
+
+/** Exported for the list's row menu, whose Delete is this same write. */
+export const deleteRecord = createServerFn({ method: 'POST' })
+  .validator(z.object({ recordId: z.string().min(1) }))
+  .handler(async ({ data }) => {
+    await ds.delete(deleteMutation, { id: data.recordId })
+  })
+
+type DialogProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  mode: 'create' | 'edit'
+  recordId?: string
+  defaults?: Partial<ClubsFormValues>
+  /** Edit only: called with the saved record, instead of reloading the page's data. */
+  onSaved?: (record: { id: string }) => void | Promise<void>
+  onDeleted?: () => void | Promise<void>
+}
+
+export function ClubsFormDialog(props: DialogProps) {
+  return (
+    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>
+            {props.mode === 'create' ? 'Nouveau club' : 'Modifier le club'}
+          </DialogTitle>
+        </DialogHeader>
+        {props.open ? (
+          <NameForm
+            key={`${props.mode}-${props.recordId ?? 'new'}`}
+            mode={props.mode}
+            recordId={props.recordId}
+            initialName={props.defaults?.nomDuClub ?? ''}
+            onClose={() => props.onOpenChange(false)}
+            onSaved={props.onSaved}
+          />
+        ) : null}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function NameForm({
+  mode,
+  recordId,
+  initialName,
+  onClose,
+  onSaved,
+}: {
+  mode: 'create' | 'edit'
+  recordId: string | undefined
+  initialName: string
+  onClose: () => void
+  onSaved: DialogProps['onSaved']
+}) {
+  const router = useRouter()
+  const load = useServerFn(loadName)
+  const create = useServerFn(createRecord)
+  const update = useServerFn(updateRecord)
+  const [name, setName] = useState(initialName)
+  const [loading, setLoading] = useState(mode === 'edit')
+  const [touched, setTouched] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [failure, setFailure] = useState('')
+
+  useEffect(() => {
+    if (mode !== 'edit' || recordId === undefined) return
+    let live = true
+    void load({ data: { recordId } })
+      .then((current) => {
+        if (!live) return
+        setName(current ?? '')
+        setLoading(false)
+      })
+      .catch(() => {
+        if (!live) return
+        setFailure('Impossible de charger ce club.')
+        setLoading(false)
+      })
+    return () => {
+      live = false
+    }
+  }, [mode, recordId, load])
+
+  const missing = name.trim() === ''
+
+  async function submit() {
+    setTouched(true)
+    if (missing) return
+    setSaving(true)
+    setFailure('')
+    try {
+      if (mode === 'edit' && recordId !== undefined) {
+        const saved = await update({ data: { recordId, name } })
+        toast('Modifications enregistrées')
+        onClose()
+        if (onSaved === undefined) await router.invalidate()
+        else await onSaved(saved)
+      } else {
+        await create({ data: { name } })
+        toast('Club ajouté')
+        onClose()
+        await router.invalidate()
+      }
+    } catch (error) {
+      console.error(error)
+      setFailure('Impossible d’enregistrer ce club. Réessayez.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (loading) return <Skeleton className="h-24 w-full" />
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        void submit()
+      }}
+    >
+      <FieldGroup>
+        <Field data-invalid={touched && missing ? true : undefined}>
+          <FieldLabel htmlFor="form-nomDuClub">
+            <span>
+              Nom du club
+              <span aria-hidden="true" className="text-destructive">
+                {' '}
+                *
+              </span>
+              <span className="sr-only"> (obligatoire)</span>
+            </span>
+          </FieldLabel>
+          <Input
+            id="form-nomDuClub"
+            value={name}
+            autoFocus
+            aria-invalid={touched && missing ? true : undefined}
+            onBlur={() => setTouched(true)}
+            onChange={(event) => setName(event.target.value)}
+          />
+          {touched && missing ? (
+            <FieldError>Indiquez le nom du club</FieldError>
+          ) : null}
+        </Field>
+        {failure === '' ? null : (
+          <p role="alert" className="text-sm text-destructive">
+            {failure}
+          </p>
+        )}
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            Annuler
+          </Button>
+          <Button type="submit" disabled={saving}>
+            {saving
+              ? 'Enregistrement…'
+              : mode === 'create'
+                ? 'Ajouter le club'
+                : 'Enregistrer'}
+          </Button>
+        </DialogFooter>
+      </FieldGroup>
+    </form>
+  )
+}

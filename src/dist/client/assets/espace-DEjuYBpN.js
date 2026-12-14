@@ -1,0 +1,1 @@
+import{Zr as e}from"./index-DJN0T_QD.js";var t=e(),n=()=>(0,t.jsx)(`p`,{className:`text-muted-foreground`,children:`Le classement n'a pas pu être chargé. Rechargez la page dans un instant.`});export{n as errorComponent};

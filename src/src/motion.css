@@ -1,0 +1,150 @@
+/*
+ * Motion for the public pages, and the height of their first screen. The first screen rises in as the page loads. Each block below it rises in once,
+ * as it scrolls into view. Large photos drift in their frames.
+ * Only a screen moves, and only for a visitor who has not asked for less motion. A printed page, or one whose
+ * script has not run, shows every element where it lands.
+ */
+@theme {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-0.75rem);
+    }
+  }
+}
+
+/* A piece of the first screen, which rises in as the page loads: `intro-0` at once, each step after it 0.1s later. */
+@utility intro-* {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: rise 0.9s var(--ease-out-quint) calc(--value(integer) * 100ms)
+      backwards;
+
+    &:is(h1, h2, h3) {
+      animation-name: rise-line;
+      animation-duration: 1.1s;
+    }
+  }
+}
+
+/*
+ * A block below the first screen. The kit's `useReveal` hides it while it waits below the screen, and shows it
+ * once it scrolls into view. A block that starts on the first screen rises in with it, after its text.
+ */
+@utility reveal {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &:not([data-reveal='hidden']) {
+      animation: rise 1s var(--ease-out-quint) 0.5s backwards;
+
+      &:is(h1, h2, h3) {
+        animation-name: rise-line;
+        animation-duration: 1.1s;
+      }
+
+      &:has(> img:only-child) {
+        animation-name: wipe;
+        animation-duration: 1.4s;
+      }
+    }
+
+    &[data-reveal='hidden'] {
+      opacity: 0;
+    }
+  }
+}
+
+/* A photo's frame. The photo it holds is zoomed in a little, and drifts in the frame as the page scrolls. */
+@utility parallax {
+  overflow: clip;
+
+  & > img {
+    transform: scale(1.2);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      view-timeline-name: --parallax;
+
+      & > img {
+        animation: parallax linear both;
+        animation-timeline: --parallax;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+/*
+ * A heading rises out of its own line, and one of several lines comes in from its first line down.
+ * The end leaves room for descenders and an italic's overhang.
+ */
+@keyframes rise-line {
+  from {
+    transform: translateY(min(100%, 1em));
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(-0.3em);
+  }
+}
+
+/* A photo's frame opens from its top down, so the opening starts on the screen while its foot is still below. */
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The drift stays inside the zoom, so no edge of the frame shows. */
+@keyframes parallax {
+  from {
+    transform: translateY(-10%) scale(1.2);
+  }
+  to {
+    transform: translateY(10%) scale(1.2);
+  }
+}
+
+/*
+ * The first screen of a public page. It fills the screen under the header, which is h-16, so the section after
+ * it starts at the fold. On a very tall screen it stops growing at 56rem.
+ */
+@utility first-screen {
+  min-height: min(100svh - 4rem, 56rem);
+}
+
+/*
+ * The first screen's drifting photo takes its frame's size and adds no height of its own, so a tall photo never
+ * pushes the first screen past the fold. The frame is what gets sized. The base layer lets any utility on the frame win.
+ */
+@layer base {
+  /* A first screen that holds one box stretches it to its own height, so an `h-full` inside that box fills the screen. */
+  :where(.first-screen:has(> :only-child)) {
+    display: grid;
+  }
+  :where(.first-screen .parallax) {
+    contain: layout;
+    min-height: 12rem;
+  }
+  :where(.first-screen .parallax) > img {
+    position: absolute;
+    inset: 0;
+  }
+}

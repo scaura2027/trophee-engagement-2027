@@ -1,0 +1,1 @@
+import{Zr as e}from"./index-DJN0T_QD.js";var t=e(),n=()=>(0,t.jsx)(`p`,{role:`alert`,className:`text-sm text-destructive`,children:`Impossible de charger les domaines. Réessayez dans un instant.`});export{n as errorComponent};
