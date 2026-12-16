@@ -91,8 +91,11 @@ function DomaineDetailPage() {
 
       <DomaineActions
         domaineId={domaine.id}
+        domaineSlug={slug}
+        domaineNom={domaine.fields.nom ?? ''}
         kind={identity.type}
         identityId={identity.id}
+        identityName={identity.name}
       />
 
       {autres.length === 0 ? null : (

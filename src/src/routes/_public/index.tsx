@@ -38,8 +38,7 @@ export const Route = createFileRoute('/_public/')({
   component: Home,
 })
 
-const HERO_PHOTO =
-  'https://images.pexels.com/photos/5687530/pexels-photo-5687530.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+const HERO_PHOTO = '/photos/couverture.jpg'
 
 const STEPS_PHOTO =
   'https://images.pexels.com/photos/19298757/pexels-photo-19298757.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
@@ -53,36 +52,32 @@ const DOMAINS = [
     text: 'Ouvrir le club et les épreuves aux paratriathlètes, les accueillir et les faire progresser.',
     examples:
       'créneau d’entraînement adapté, épreuve ouverte au paratriathlon, encadrant formé.',
-    photo:
-      'https://images.pexels.com/photos/16358571/pexels-photo-16358571.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-    alt: 'Athlète en vélo adapté sur une route côtière',
+    photo: '/photos/paratriathlon.jpg',
+    alt: 'Une paratriathlète en fauteuil de course franchit la ligne d’arrivée en souriant',
   },
   {
     name: 'Féminisation',
     text: 'Donner aux femmes toute leur place : sur la ligne de départ, au bord du bassin et autour de la table.',
     examples:
       'séance découverte féminine, dirigeante ou entraîneure en formation, départ dédié.',
-    photo:
-      'https://images.pexels.com/photos/40835843/pexels-photo-40835843.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-    alt: 'Une triathlète sort de l’eau pendant une course',
+    photo: '/photos/feminisation.jpg',
+    alt: 'Une triathlète sourit en franchissant la ligne d’arrivée',
   },
   {
     name: 'Développement Durable',
     text: 'Réduire l’empreinte des entraînements et des épreuves, et en faire un réflexe partagé.',
     examples:
       'gobelets réutilisables, tri des déchets sur l’épreuve, covoiturage organisé.',
-    photo:
-      'https://assets.softr-files.com/applications/766eb512-5a6d-4986-8954-d9d0611ab433/assets/generated/de962fa2-bb57-403b-96a2-e93e169d4bbc.webp',
-    alt: 'Gourdes réutilisables posées dans l’herbe au bord d’un lac',
+    photo: '/photos/durable.jpg',
+    alt: 'Un coureur sur un chemin de crête, au milieu des montagnes',
   },
   {
     name: 'Arbitrage',
     text: 'Former et mobiliser des arbitres, et leur offrir de bonnes conditions sur chaque épreuve.',
     examples:
       'nouvel arbitre formé, arbitres du club mobilisés, accueil de l’arbitrage soigné.',
-    photo:
-      'https://images.pexels.com/photos/12428451/pexels-photo-12428451.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-    alt: 'Un arbitre, drapeau à la main, au bord du terrain',
+    photo: '/photos/arbitrage.jpg',
+    alt: 'Deux officiels de la Fédération échangent au bord du lac',
   },
 ] as const
 
@@ -121,8 +116,9 @@ function Home() {
             <div className="parallax absolute inset-0 min-h-0 rounded-3xl">
               <img
                 src={HERO_PHOTO}
-                alt="Des triathlètes en combinaison sortent de l’eau en courant"
+                alt="Deux jeunes athlètes courent dans un parc, casque sur la tête"
                 className="size-full object-cover"
+                style={{ objectPosition: 'center 25%' }}
               />
             </div>
             <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-[#007BC7] px-4 py-1.5 font-heading text-lg font-bold tracking-wide text-highlight-foreground uppercase lg:bottom-6 lg:left-6 lg:px-5 lg:text-2xl">

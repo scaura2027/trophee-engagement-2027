@@ -148,32 +148,6 @@ function ClassementPage() {
         />
       </div>
 
-      {podium.length > 0 ? (
-        <ol className="grid grid-cols-3 items-end gap-2 sm:gap-4">
-          {[2, 1, 3].flatMap((position) =>
-            podium
-              .filter((row) => row.position === position)
-              .map((row) => (
-                <li
-                  key={row.id}
-                  className={cn(
-                    'rounded-lg border bg-card p-3 text-center text-card-foreground',
-                    position === 1 &&
-                      'border-primary bg-primary text-primary-foreground',
-                    position === 1 ? 'py-6' : 'py-4',
-                  )}
-                >
-                  <p className="text-xs font-medium opacity-80">{position}</p>
-                  <p className="truncate font-semibold">{row.name}</p>
-                  <p className="text-2xl font-bold tabular-nums">
-                    {formatNumber(row.total, formatting)}
-                  </p>
-                </li>
-              )),
-          )}
-        </ol>
-      ) : null}
-
       {rows.length === 0 ? (
         <EmptyState
           title={
@@ -236,6 +210,32 @@ function ClassementPage() {
           </Table>
         </div>
       )}
+
+      {podium.length > 0 ? (
+        <ol className="grid grid-cols-3 items-end gap-2 sm:gap-4">
+          {[2, 1, 3].flatMap((position) =>
+            podium
+              .filter((row) => row.position === position)
+              .map((row) => (
+                <li
+                  key={row.id}
+                  className={cn(
+                    'rounded-lg border bg-card p-3 text-center text-card-foreground',
+                    position === 1 &&
+                      'border-primary bg-primary text-primary-foreground',
+                    position === 1 ? 'py-6' : 'py-4',
+                  )}
+                >
+                  <p className="text-xs font-medium opacity-80">{position}</p>
+                  <p className="truncate font-semibold">{row.name}</p>
+                  <p className="text-2xl font-bold tabular-nums">
+                    {formatNumber(row.total, formatting)}
+                  </p>
+                </li>
+              )),
+          )}
+        </ol>
+      ) : null}
     </div>
   )
 }

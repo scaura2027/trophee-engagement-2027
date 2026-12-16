@@ -2,6 +2,12 @@ import { createServerFn } from '@tanstack/react-start'
 import { defineMutation, defineQuery } from '@softr/sdk'
 import { ds } from '@softr/sdk/server'
 import { z } from 'zod'
+import {
+  STATIC_ACTIONS,
+  STATIC_DOMAINES,
+  isStaticId,
+  staticActionsFor,
+} from '#/data/reglement-actions.ts'
 
 // Choice ids of Actions "Cible" and Dépôts "Statut", from the generated table docs.
 const CIBLE_CLUB = '24f12e08-d643-4d59-a641-410080ea08b4'
@@ -70,27 +76,91 @@ export const domainesDepotCreate = defineMutation({
   permissions: { userGroupTypes: ['NON_LOGGED_IN_USERS', 'LOGGED_IN_USERS'] },
 })
 
-/** The domains, in their display order. */
-export const listDomaines = createServerFn().handler(async () => {
-  const result = await ds
-    .list(domainesList)
-    .orderBy((q) => q.ordre.asc)
-    .limit(100)
-  return result.records
-})
+export type DomaineView = { id: string; fields: { nom: string | null } }
+
+/** The domains, in their display order. Si la base est vide ou illisible, les 4 domaines du règlement. */
+export const listDomaines = createServerFn().handler(
+  async (): Promise<DomaineView[]> => {
+    try {
+      const result = await ds
+        .list(domainesList)
+        .orderBy((q) => q.ordre.asc)
+        .limit(100)
+      if (result.records.length > 0) {
+        return result.records.map((record) => ({
+          id: record.id,
+          fields: { nom: record.fields.nom ?? null },
+        }))
+      }
+    } catch (error) {
+      console.error('[domaines] lecture Softr impossible', error)
+    }
+    return STATIC_DOMAINES.map((domaine) => ({
+      id: `dom-${domaine.slug}`,
+      fields: { nom: domaine.nom },
+    }))
+  },
+)
+
+export type ActionView = {
+  id: string
+  fields: {
+    nomDeLAction: string | null
+    points: number | null
+    unite: string | null
+    detail: string | null
+    quantiteDemandee: boolean | null
+  }
+}
 
 /** The actions of one domain that the identity's kind may file for, in their display order. */
 export const loadDomaineActions = createServerFn()
-  .validator(z.object({ domaineId: z.string(), kind: KindSchema }))
-  .handler(async ({ data }) => {
-    const result = await ds
-      .list(domainesActions)
-      .where((q) => q.domaine.isOneOf([data.domaineId]))
-      .orderBy((q) => q.ordreDAffichage.asc)
-      .limit(100)
-    return result.records.filter((action) =>
-      CIBLES_PAR_TYPE[data.kind].includes(action.fields.cible?.id ?? ''),
-    )
+  .validator(
+    z.object({
+      domaineId: z.string(),
+      domaineSlug: z.string(),
+      kind: KindSchema,
+    }),
+  )
+  .handler(async ({ data }): Promise<ActionView[]> => {
+    if (!isStaticId(data.domaineId)) {
+      try {
+        const result = await ds
+          .list(domainesActions)
+          .where((q) => q.domaine.isOneOf([data.domaineId]))
+          .orderBy((q) => q.ordreDAffichage.asc)
+          .limit(100)
+        const records = result.records.filter((action) =>
+          CIBLES_PAR_TYPE[data.kind].includes(action.fields.cible?.id ?? ''),
+        )
+        if (records.length > 0) {
+          return records.map((record) => ({
+            id: record.id,
+            fields: {
+              nomDeLAction: record.fields.nomDeLAction ?? null,
+              points: record.fields.points ?? null,
+              unite:
+                record.fields.unite == null ? null : String(record.fields.unite),
+              detail: record.fields.detail ?? null,
+              quantiteDemandee: record.fields.quantiteDemandee ?? null,
+            },
+          }))
+        }
+      } catch (error) {
+        console.error('[domaines] lecture des actions impossible', error)
+      }
+    }
+    // Table « Actions » vide ou illisible : les actions du règlement.
+    return staticActionsFor(data.domaineSlug, data.kind).map((action) => ({
+      id: action.id,
+      fields: {
+        nomDeLAction: action.nom,
+        points: action.points,
+        unite: action.unite,
+        detail: action.detail === '' ? null : action.detail,
+        quantiteDemandee: action.quantiteDemandee,
+      },
+    }))
   })
 
 const AttachmentSchema = z.object({
@@ -105,6 +175,8 @@ const SubmitSchema = z.object({
   identityId: z.string().min(1),
   actionId: z.string().min(1),
   nom: z.string(),
+  identityName: z.string().default(''),
+  domaineNom: z.string().default(''),
   quantite: z.number().int().nullable(),
   commentaire: z.string(),
   fichiers: z.array(AttachmentSchema),
@@ -118,35 +190,67 @@ export const submitDepot = createServerFn({ method: 'POST' })
     const nom = data.nom.trim()
     if (nom === '') throw new Error('Indiquez votre nom et votre email.')
 
-    const action = await ds.get(domainesActions, { id: data.actionId })
-    if (action === null) throw new Error("Cette action n'existe pas.")
-    if (!CIBLES_PAR_TYPE[data.kind].includes(action.fields.cible?.id ?? '')) {
+    const staticAction = STATIC_ACTIONS.find((item) => item.id === data.actionId)
+    let actionNom = ''
+    let cibleOk = false
+    let quantiteDemandee = false
+    if (staticAction !== undefined) {
+      actionNom = staticAction.nom
+      cibleOk = staticAction.cible === data.kind
+      quantiteDemandee = staticAction.quantiteDemandee
+    } else {
+      const action = await ds.get(domainesActions, { id: data.actionId })
+      if (action === null) throw new Error("Cette action n'existe pas.")
+      actionNom = action.fields.nomDeLAction ?? ''
+      cibleOk = CIBLES_PAR_TYPE[data.kind].includes(action.fields.cible?.id ?? '')
+      quantiteDemandee = action.fields.quantiteDemandee === true
+    }
+    if (!cibleOk) {
       throw new Error("Cette action ne concerne pas l'identité choisie.")
     }
 
-    const quantite =
-      action.fields.quantiteDemandee === true ? data.quantite : null
-    if (
-      action.fields.quantiteDemandee === true &&
-      (quantite === null || quantite < 1)
-    ) {
+    const quantite = quantiteDemandee ? data.quantite : null
+    if (quantiteDemandee && (quantite === null || quantite < 1)) {
       throw new Error('Indiquez la quantité demandée.')
     }
 
-    await ds.create(domainesDepotCreate, {
-      data: {
-        nomDuDeposant: nom,
-        action: { id: data.actionId },
-        ...(data.kind === 'club'
-          ? { club: { id: data.identityId } }
-          : { manifestation: { id: data.identityId } }),
-        statut: { id: STATUT_EN_ATTENTE },
-        fichiersJustificatifs: data.fichiers,
-        photosJustificatives: data.photos,
-        commentaire: data.commentaire,
-        quantite,
-        date: new Date().toISOString(),
-      },
-    })
+    // Les identifiants « statiques » (liste FFTRI, règlement) n'existent pas dans la base Softr : on ne
+    // peut pas les lier. Dans ce cas la Ligue retrouve le club et l'action dans le commentaire du dépôt.
+    const lienAction = !isStaticId(data.actionId)
+    const lienIdentite = !isStaticId(data.identityId)
+    const rappel = [
+      lienIdentite ? '' : `${data.kind === 'club' ? 'Club' : 'Manifestation'} : ${data.identityName}`,
+      lienAction ? '' : `Action : ${actionNom}`,
+      lienAction ? '' : `Domaine : ${data.domaineNom}`,
+    ].filter((line) => line !== '')
+    const commentaire =
+      rappel.length === 0
+        ? data.commentaire
+        : `[${rappel.join(' | ')}]\n${data.commentaire}`.trim()
+
+    try {
+      await ds.create(domainesDepotCreate, {
+        data: {
+          nomDuDeposant: nom,
+          ...(lienAction ? { action: { id: data.actionId } } : {}),
+          ...(lienIdentite
+            ? data.kind === 'club'
+              ? { club: { id: data.identityId } }
+              : { manifestation: { id: data.identityId } }
+            : {}),
+          statut: { id: STATUT_EN_ATTENTE },
+          fichiersJustificatifs: data.fichiers,
+          photosJustificatives: data.photos,
+          commentaire,
+          quantite,
+          date: new Date().toISOString(),
+        },
+      })
+    } catch (error) {
+      console.error('[depot] création impossible', error)
+      throw new Error(
+        'Le dépôt n’a pas pu être enregistré. Réessayez, ou contactez la Ligue si le problème continue.',
+      )
+    }
     return { ok: true as const }
   })

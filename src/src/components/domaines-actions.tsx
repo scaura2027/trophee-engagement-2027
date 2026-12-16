@@ -14,9 +14,9 @@ import {
   loadDomaineActions,
   submitDepot,
 } from '#/server/domaines.ts'
-import type { Kind } from '#/server/domaines.ts'
+import type { ActionView, Kind } from '#/server/domaines.ts'
 
-type Action = Awaited<ReturnType<typeof loadDomaineActions>>[number]
+type Action = ActionView
 
 const CONFIRMATION =
   'Votre justificatif a bien été transmis, il sera validé par la Ligue Auvergne Rhône Alpes de triathlon.'
@@ -24,12 +24,18 @@ const CONFIRMATION =
 /** The actions of one domain for the visitor's identity, each with its own form to file a Dépôt. */
 export function DomaineActions({
   domaineId,
+  domaineSlug,
+  domaineNom,
   kind,
   identityId,
+  identityName,
 }: {
   domaineId: string
+  domaineSlug: string
+  domaineNom: string
   kind: Kind
   identityId: string
+  identityName: string
 }) {
   const [state, setState] = useState<
     | { status: 'loading' }
@@ -42,7 +48,7 @@ export function DomaineActions({
   useEffect(() => {
     let active = true
     setState({ status: 'loading' })
-    loadDomaineActions({ data: { domaineId, kind } })
+    loadDomaineActions({ data: { domaineId, domaineSlug, kind } })
       .then((actions) => {
         if (active) setState({ status: 'ready', actions })
       })
@@ -52,7 +58,7 @@ export function DomaineActions({
     return () => {
       active = false
     }
-  }, [domaineId, kind])
+  }, [domaineId, domaineSlug, kind])
 
   if (state.status === 'loading') {
     return (
@@ -87,6 +93,8 @@ export function DomaineActions({
           action={action}
           kind={kind}
           identityId={identityId}
+          identityName={identityName}
+          domaineNom={domaineNom}
         />
       ))}
     </div>
@@ -97,10 +105,14 @@ function ActionCard({
   action,
   kind,
   identityId,
+  identityName,
+  domaineNom,
 }: {
   action: Action
   kind: Kind
   identityId: string
+  identityName: string
+  domaineNom: string
 }) {
   const uid = useId()
   const [nom, setNom] = useState('')
@@ -129,6 +141,8 @@ function ActionCard({
         data: {
           kind,
           identityId,
+          identityName,
+          domaineNom,
           actionId: action.id,
           nom,
           quantite: quantiteDemandee && !Number.isNaN(parsed) ? parsed : null,
