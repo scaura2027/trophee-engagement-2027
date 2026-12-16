@@ -1,0 +1,28 @@
+interface UseContext<T> {
+  /**
+   * Get the current context. Throws if no context is set.
+   */
+  use: () => T;
+  /**
+   * Get the current context. Returns `null` when no context is set.
+   */
+  tryUse: () => T | null;
+  /**
+   * Set the context as Singleton Pattern.
+   */
+  set: (instance?: T, replace?: boolean) => void;
+  /**
+   * Clear current context.
+   */
+  unset: () => void;
+  /**
+   * Exclude a synchronous function with the provided context.
+   */
+  call: <R>(instance: T, callback: () => R) => R;
+  /**
+   * Exclude an asynchronous function with the provided context.
+   * Requires installing the transform plugin to work properly.
+   */
+  callAsync: <R>(instance: T, callback: () => R | Promise<R>) => Promise<R>;
+}
+export { UseContext };

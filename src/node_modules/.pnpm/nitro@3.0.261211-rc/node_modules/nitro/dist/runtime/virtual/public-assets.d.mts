@@ -1,0 +1,15 @@
+import { PublicAsset } from "nitro/types";
+export declare const publicAssetBases: string[];
+export declare const isPublicAssetURL: (id: string) => boolean;
+export declare const isPublicAssetBaseURL: (id: string) => boolean;
+export declare const getPublicAssetMeta: (id: string) => {
+  maxAge?: number;
+} | null;
+export declare const readAsset: (id: string, range?: {
+  start: number;
+  end: number;
+}) => Promise<Buffer | ReadableStream<Uint8Array>>;
+export declare const getAsset: (id: string) => PublicAsset | null;
+export declare const hasAsset: (id: string) => boolean;
+export declare const hasEncodedVariants: (id: string) => boolean;
+export declare const resolveAsset: (id: string, encodings: readonly string[]) => string | undefined;

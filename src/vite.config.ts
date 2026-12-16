@@ -1,3 +1,4 @@
+import { nitro } from 'nitro/vite'
 import { defineConfig } from 'vite'
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
@@ -17,6 +18,7 @@ const config = defineConfig({
       // template makes the router skip that write.
       router: { customScaffolding: { routeTemplate: '' } },
     }),
+    nitro(),
     softr(),
     viteReact(),
   ],
