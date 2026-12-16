@@ -118,7 +118,7 @@ function Home() {
                 src={HERO_PHOTO}
                 alt="Deux jeunes athlètes courent dans un parc, casque sur la tête"
                 className="size-full object-cover"
-                style={{ objectPosition: 'center 25%' }}
+                style={{ objectPosition: 'center 40%' }}
               />
             </div>
             <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-[#007BC7] px-4 py-1.5 font-heading text-lg font-bold tracking-wide text-highlight-foreground uppercase lg:bottom-6 lg:left-6 lg:px-5 lg:text-2xl">

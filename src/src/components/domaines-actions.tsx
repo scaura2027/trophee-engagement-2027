@@ -136,6 +136,16 @@ function ActionCard({
     setSending(true)
     setError(null)
     const parsed = Number.parseInt(quantite, 10)
+    const termines = [...fichiers.files, ...photos.files].filter(
+      (file) => file.status === 'done',
+    )
+    if (termines.some((file) => typeof file.url !== 'string' || file.url === '')) {
+      setError(
+        'L’envoi d’un fichier n’a pas abouti (le serveur de fichiers ne répond pas). Retirez-le puis réessayez, ou contactez la Ligue.',
+      )
+      setSending(false)
+      return
+    }
     try {
       await submitDepot({
         data: {
