@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { defineQuery } from '@softr/sdk'
 import { ds } from '@softr/sdk/server'
 import { z } from 'zod'
+import { searchStatic } from '#/server/static-data.ts'
 
 const clubsQuery = defineQuery({
   id: 'selectionClubs',
@@ -25,17 +26,24 @@ export const searchSelection = createServerFn()
       offset: z.number().nullable(),
     }),
   )
-  .handler(({ data }) => {
-    if (data.kind === 'club') {
-      return ds.options(clubsQuery, {
-        label: 'nomDuClub',
-        term: data.term,
-        offset: data.offset,
-      })
+  .handler(async ({ data }) => {
+    try {
+      const result =
+        data.kind === 'club'
+          ? await ds.options(clubsQuery, {
+              label: 'nomDuClub',
+              term: data.term,
+              offset: data.offset,
+            })
+          : await ds.options(manifestationsQuery, {
+              label: 'nomDeLaManifestation',
+              term: data.term,
+              offset: data.offset,
+            })
+      // Base Softr vide : on propose la liste exportée de la FFTRI.
+      if (result.options.length > 0 || data.term.trim() !== '') return result
+    } catch (error) {
+      console.error('[selection] lecture Softr impossible', error)
     }
-    return ds.options(manifestationsQuery, {
-      label: 'nomDeLaManifestation',
-      term: data.term,
-      offset: data.offset,
-    })
+    return searchStatic(data.kind, data.term, data.offset)
   })

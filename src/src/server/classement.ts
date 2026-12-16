@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { defineQuery } from '@softr/sdk'
 import { ds } from '@softr/sdk/server'
 import { z } from 'zod'
+import { staticEntities } from '#/server/static-data.ts'
 
 const VALIDEE = '4beedeb6-18fb-4143-bf5e-d8b42b76b7b1'
 
@@ -107,24 +108,49 @@ function rank(
   )
 }
 
+const DOMAINES_PAR_DEFAUT: ClassementDomaine[] = [
+  { id: 'paratriathlon', name: 'Paratriathlon' },
+  { id: 'feminisation', name: 'Féminisation' },
+  { id: 'developpement-durable', name: 'Développement Durable' },
+  { id: 'arbitrage', name: 'Arbitrage' },
+]
+
+/** Lit la base Softr ; si elle ne répond pas, on garde la page vivante avec les données de secours. */
+async function lireOuNull<T>(nom: string, lecture: () => Promise<T>) {
+  try {
+    return await lecture()
+  } catch (error) {
+    console.error(`[classement] lecture « ${nom} » impossible`, error)
+    return null
+  }
+}
+
 export const loadClassement = createServerFn()
   .validator(z.object({ q: z.string().optional() }))
   .handler(async ({ data }): Promise<ClassementData> => {
     const [domaines, clubs, manifestations, depots] = await Promise.all([
-      ds.export(classementDomaines),
-      ds.export(classementClubs),
-      ds.export(classementManifestations),
-      ds.export(classementDepots).where((q) => q.statut.is(VALIDEE)),
+      lireOuNull('domaines', () => ds.export(classementDomaines)),
+      lireOuNull('clubs', () => ds.export(classementClubs)),
+      lireOuNull('manifestations', () => ds.export(classementManifestations)),
+      lireOuNull('depots', () =>
+        ds.export(classementDepots).where((q) => q.statut.is(VALIDEE)),
+      ),
     ])
 
-    const sortedDomaines = [...domaines.records]
-      .sort((a, b) => (a.fields.ordre ?? 0) - (b.fields.ordre ?? 0))
-      .map((domaine) => ({ id: domaine.id, name: domaine.fields.nom ?? '' }))
+    const sortedDomaines: ClassementDomaine[] =
+      domaines !== null && domaines.records.length > 0
+        ? [...domaines.records]
+            .sort((a, b) => (a.fields.ordre ?? 0) - (b.fields.ordre ?? 0))
+            .map((domaine) => ({
+              id: domaine.id,
+              name: domaine.fields.nom ?? '',
+            }))
+        : DOMAINES_PAR_DEFAUT
     const domaineIds = sortedDomaines.map((domaine) => domaine.id)
 
     const clubCredits: Credit[] = []
     const manifestationCredits: Credit[] = []
-    for (const depot of depots.records) {
+    for (const depot of depots?.records ?? []) {
       const points =
         (depot.fields.pointsDeLAction ?? 0) * (depot.fields.quantit ?? 1)
       const domaineId = depot.fields.domaine?.id ?? ''
@@ -140,23 +166,30 @@ export const loadClassement = createServerFn()
       }
     }
 
+    const clubEntities: Entity[] =
+      clubs !== null && clubs.records.length > 0
+        ? clubs.records.map((club) => ({
+            id: club.id,
+            name: club.fields.nomDuClub ?? '',
+          }))
+        : staticEntities('club').map(({ id, name }) => ({ id, name }))
+    const manifestationEntities: Entity[] =
+      manifestations !== null && manifestations.records.length > 0
+        ? manifestations.records.map((manifestation) => ({
+            id: manifestation.id,
+            name: manifestation.fields.nomDeLaManifestation ?? '',
+          }))
+        : staticEntities('manifestation').map(({ id, name }) => ({
+            id,
+            name,
+          }))
+
     const q = data.q ?? ''
     return {
       domaines: sortedDomaines,
-      clubs: rank(
-        clubs.records.map((club) => ({
-          id: club.id,
-          name: club.fields.nomDuClub ?? '',
-        })),
-        clubCredits,
-        domaineIds,
-        q,
-      ),
+      clubs: rank(clubEntities, clubCredits, domaineIds, q),
       manifestations: rank(
-        manifestations.records.map((manifestation) => ({
-          id: manifestation.id,
-          name: manifestation.fields.nomDeLaManifestation ?? '',
-        })),
+        manifestationEntities,
         manifestationCredits,
         domaineIds,
         q,
