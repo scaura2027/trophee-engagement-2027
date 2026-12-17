@@ -5,7 +5,6 @@ import {
 } from '@tanstack/react-router'
 import {
   definePage,
-  getSoftrContext,
   pageHead,
   SoftrProvider,
   TemplateDemoBanner,
@@ -15,6 +14,7 @@ import {
 import type { SoftrContext } from '@softr/sdk'
 
 import { APP_NAME } from '#/lib/app.ts'
+import { getAppContext } from '#/lib/app-context.ts'
 import { NotFound } from '#/components/NotFound.tsx'
 import { OfflineBadge } from '#/components/OfflineBadge.tsx'
 import { ThemeProvider } from '#/components/ThemeProvider.tsx'
@@ -25,7 +25,7 @@ import '#/softr-fields.ts'
 const pageSettings = definePage({})
 
 export const Route = createRootRouteWithContext<SoftrContext>()({
-  beforeLoad: async () => await getSoftrContext(),
+  beforeLoad: async () => await getAppContext(),
   errorComponent: ({ error, reset }) => (
     <DefaultErrorOverlay error={error} reset={reset} />
   ),

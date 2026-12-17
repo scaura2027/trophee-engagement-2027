@@ -3,11 +3,11 @@ import { Compass } from 'lucide-react'
 import {
   AuthSettingsProvider,
   definePage,
-  getAuthSettings,
   guardRoute,
   pageHead,
 } from '@softr/sdk'
 import { APP_HOME } from '#/lib/app.ts'
+import { AUTH_OPTIONS } from '#/lib/app-context.ts'
 import { AuthShell } from '#/components/AuthShell.tsx'
 import {
   NavigationProgress,
@@ -24,7 +24,7 @@ const pageSettings = definePage({
 export const Route = createFileRoute('/_auth')({
   beforeLoad: guardRoute(pageSettings),
   head: pageHead(pageSettings),
-  loader: () => getAuthSettings(),
+  loader: () => AUTH_OPTIONS,
   staleTime: 60_000,
   component: AuthLayout,
   notFoundComponent: AuthNotFound,

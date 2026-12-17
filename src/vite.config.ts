@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { nitro } from 'nitro/vite'
 import { defineConfig } from 'vite'
 
@@ -8,7 +9,18 @@ import tailwindcss from '@tailwindcss/vite'
 import { softr } from '@softr/sdk/vite'
 
 const config = defineConfig({
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    // Le SDK serveur de Softr est remplacé par notre couche Postgres + connexion administrateur.
+    alias: [
+      {
+        find: /^@softr\/sdk\/server$/,
+        replacement: fileURLToPath(
+          new URL('./src/server/sdk-server.ts', import.meta.url),
+        ),
+      },
+    ],
+  },
   plugins: [
     tailwindcss(),
     tanstackStart({
