@@ -40,11 +40,9 @@ export const Route = createFileRoute('/_public/')({
 
 const HERO_PHOTO = '/photos/couverture.jpg'
 
-const STEPS_PHOTO =
-  'https://images.pexels.com/photos/19298757/pexels-photo-19298757.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+const STEPS_PHOTO = '/photos/equipe-ligue.jpg'
 
-const CLOSE_PHOTO =
-  'https://images.pexels.com/photos/5687556/pexels-photo-5687556.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+const CLOSE_PHOTO = '/photos/depart-aquathlon.jpg'
 
 const DOMAINS = [
   {
@@ -263,10 +261,10 @@ function Home() {
               Tout se fait depuis votre téléphone, au bord du bassin ou le soir
               de l’épreuve. Vos dépôts restent consultables dans Mon espace.
             </p>
-            <div className="reveal parallax mt-4 hidden aspect-[4/3] rounded-3xl lg:block">
+            <div className="reveal mt-4 hidden aspect-[3/2] overflow-clip rounded-3xl lg:block">
               <img
                 src={STEPS_PHOTO}
-                alt="Un triathlète sort de l’eau pendant une course"
+                alt="Quatre jeunes athlètes de la Ligue Auvergne Rhône Alpes en tenue, souriants, avant le départ d’une épreuve"
                 loading="lazy"
                 className="size-full object-cover"
               />
@@ -296,10 +294,10 @@ function Home() {
       </section>
 
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-20 md:py-28 lg:grid-cols-2 lg:gap-16">
-        <div className="reveal parallax aspect-[4/3] rounded-3xl lg:aspect-[4/5]">
+        <div className="reveal aspect-[3/2] overflow-clip rounded-3xl">
           <img
             src={CLOSE_PHOTO}
-            alt="Des triathlètes en combinaison courent vers l’eau au départ d’une course"
+            alt="Des athlètes plongent dans le lac au départ d’une épreuve d’aquathlon"
             className="size-full object-cover"
           />
         </div>

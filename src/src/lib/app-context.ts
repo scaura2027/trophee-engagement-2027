@@ -31,7 +31,9 @@ export const getAppContext = createServerFn({ method: 'GET' }).handler(async () 
             email,
             fullName: 'Administrateur Ligue',
             avatarUrl: null,
-            userGroupIds: [] as string[],
+            avatarEditable: false,
+            properties: {},
+            userGroupIds: [] as never[],
           },
   }
 })
