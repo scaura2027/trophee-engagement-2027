@@ -59,10 +59,7 @@ function guarded(definition: any, builder: any): any {
 export const ds = {
   list: (d: any) => guarded(d, store.list(norm(d))),
   get: (d: any, args: { id: string }) => guarded(d, store.get(norm(d), args)),
-  async export(d: any) {
-    await guard(d)
-    return store.export(norm(d))
-  },
+  export: (d: any) => guarded(d, store.list(norm(d))),
   async options(d: any, args: any) {
     await guard(d)
     return store.options(norm(d), args)

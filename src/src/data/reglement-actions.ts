@@ -104,6 +104,4 @@ export function staticActionsFor(domaineSlug: string, cible: StaticCible) {
   )
 }
 
-export function isStaticId(id: string): boolean {
-  return /^(reg-|dom-|club-|manif-)/.test(id)
-}
+export function isStaticId(_id: string): boolean { return false }
