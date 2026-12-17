@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useFormatting } from '@softr/sdk'
+import { useFormatting } from '#/vendor/softr/index.js'
 import { zonedParts } from '#/components/fields/field-values.ts'
 
 /**

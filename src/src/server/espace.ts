@@ -1,6 +1,6 @@
 import { createServerFn, createServerOnlyFn } from '@tanstack/react-start'
-import { defineQuery } from '@softr/sdk'
-import { ds } from '@softr/sdk/server'
+import { defineQuery } from '#/vendor/softr/index.js'
+import { ds } from '#/server/sdk-server'
 import { z } from 'zod'
 
 const STATUT_VALIDEE = '4beedeb6-18fb-4143-bf5e-d8b42b76b7b1'

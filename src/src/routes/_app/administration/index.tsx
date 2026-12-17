@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { FormattedDate, definePage, guardRoute, pageHead } from '@softr/sdk'
+import { FormattedDate, definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import {
   CircleCheck,
   CircleX,

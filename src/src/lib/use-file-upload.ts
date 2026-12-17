@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 
 /**
- * Remplace `useFileUpload` de @softr/sdk : même forme (files, isUploading, upload, remove), mais les fichiers
+ * Implémente la même forme que `useFileUpload` (files, isUploading, upload, remove), mais les fichiers
  * partent vers /api/upload (stockés dans la base). Le premier argument n'est plus utilisé.
  */
 

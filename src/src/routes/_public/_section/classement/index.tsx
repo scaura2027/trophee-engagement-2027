@@ -6,7 +6,7 @@ import {
   guardRoute,
   pageHead,
   useFormatting,
-} from '@softr/sdk'
+} from '#/vendor/softr/index.js'
 import { z } from 'zod'
 import { Button } from '#/components/ui/button.tsx'
 import {

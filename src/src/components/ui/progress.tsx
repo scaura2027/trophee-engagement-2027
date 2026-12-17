@@ -1,6 +1,6 @@
 import { Children, isValidElement } from 'react'
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
-import { useFormatting } from '@softr/sdk'
+import { useFormatting } from '#/vendor/softr/index.js'
 import { cn } from '#/lib/utils.ts'
 
 /**

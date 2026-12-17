@@ -1,4 +1,4 @@
-import { useOfflineMode } from '@softr/sdk'
+import { useOfflineMode } from '#/vendor/softr/index.js'
 import { WifiOff } from 'lucide-react'
 import { Badge } from '#/components/ui/badge.tsx'
 

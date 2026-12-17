@@ -7,9 +7,9 @@ import {
 } from '@tanstack/react-router'
 import type { LinkProps } from '@tanstack/react-router'
 import { createServerFn, useServerFn } from '@tanstack/react-start'
-import { definePage, guardRoute, pageHead, useCurrentUser } from '@softr/sdk'
-import type { PageSettings } from '@softr/sdk'
-import { auth } from '@softr/sdk/server'
+import { definePage, guardRoute, pageHead, useCurrentUser } from '#/vendor/softr/index.js'
+import type { PageSettings } from '#/vendor/softr/index.js'
+import { auth } from '#/server/sdk-server'
 import {
   LogOut,
   Globe,

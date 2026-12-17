@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
-import { initialSoftrContext } from '@softr/sdk'
+import { initialSoftrContext } from '#/vendor/softr/index.js'
 
 /** Les façons de se connecter : seulement l'email et le mot de passe de l'administrateur. */
 export const AUTH_OPTIONS = {

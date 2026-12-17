@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { format, parseISO } from 'date-fns'
-import { formatDate, useFormatting } from '@softr/sdk'
+import { formatDate, useFormatting } from '#/vendor/softr/index.js'
 import { CalendarIcon, X } from 'lucide-react'
 import { Button } from '#/components/ui/button.tsx'
 import { Calendar } from '#/components/ui/calendar.tsx'

@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { definePage, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import { BackLink } from '#/components/kit/back-link.tsx'
 import { DomaineActions } from '#/components/domaines-actions.tsx'
 import {

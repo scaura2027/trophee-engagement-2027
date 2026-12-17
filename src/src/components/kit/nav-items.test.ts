@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { User } from '@softr/sdk'
+import type { User } from '#/vendor/softr/index.js'
 import { navGroups } from './nav-items.ts'
 
 const signedInOnly = { userGroupTypes: ['LOGGED_IN_USERS'] } as const

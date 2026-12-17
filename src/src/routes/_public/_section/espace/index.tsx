@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { definePage, FormattedDate, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, FormattedDate, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import { Badge } from '#/components/ui/badge.tsx'
 import { Button } from '#/components/ui/button.tsx'
 import {

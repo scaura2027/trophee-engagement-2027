@@ -1,5 +1,5 @@
-import { defineVisibility, isAuthorized } from '@softr/sdk'
-import type { PageSettings, User } from '@softr/sdk'
+import { defineVisibility, isAuthorized } from '#/vendor/softr/index.js'
+import type { PageSettings, User } from '#/vendor/softr/index.js'
 
 type NavEntry = {
   to: string

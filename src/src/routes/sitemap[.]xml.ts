@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { sitemapXml } from '@softr/sdk/server'
+import { sitemapXml } from '#/server/sdk-server'
 
 // Answers /sitemap.xml. It renders no page, so it has no page settings. It finds each page that every
 // visitor can open in the app's routes. Add each public record page, with the query that page reads:

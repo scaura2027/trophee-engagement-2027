@@ -15,8 +15,8 @@ import {
   ssoSignInHref,
   toReturnPath,
   useAuthSettings,
-} from '@softr/sdk'
-import { auth } from '@softr/sdk/server'
+} from '#/vendor/softr/index.js'
+import { auth } from '#/server/sdk-server'
 import {
   AuthCard,
   CodeField,

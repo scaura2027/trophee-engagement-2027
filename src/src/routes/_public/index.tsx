@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { definePage, guardRoute, jsonLdScript, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, jsonLdScript, pageHead } from '#/vendor/softr/index.js'
 import { ArrowRight, Trophy, Upload } from 'lucide-react'
 import { AppLogo } from '#/components/AppLogo.tsx'
 import { domaineStyle } from '#/lib/domaine-style.ts'

@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute } from '@tanstack/react-router'
-import { definePage, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 
 /** The frame every public section shares, under the public header: the landing page's measure. */
 const pageSettings = definePage({

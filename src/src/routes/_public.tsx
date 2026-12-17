@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ComponentProps } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import type { LinkProps } from '@tanstack/react-router'
-import { definePage, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import { ArrowRight, Menu } from 'lucide-react'
 import {
   NavigationProgress,

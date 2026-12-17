@@ -1,4 +1,4 @@
-import type { Formatting } from '@softr/sdk'
+import type { Formatting } from '#/vendor/softr/index.js'
 
 type Part = 'day' | 'month' | 'year'
 

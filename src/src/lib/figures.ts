@@ -1,5 +1,5 @@
-import { formatDate } from '@softr/sdk'
-import type { Formatting } from '@softr/sdk'
+import { formatDate } from '#/vendor/softr/index.js'
+import type { Formatting } from '#/vendor/softr/index.js'
 import { dayIn } from '#/lib/today.ts'
 
 /**

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
-import type { FileItem } from '@softr/sdk'
+import type { FileItem } from '#/vendor/softr/index.js'
 import { CircleAlert, Plus, Upload, X } from 'lucide-react'
 import {
   Attachment,

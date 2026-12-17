@@ -1,8 +1,9 @@
 /**
- * Remplace `@softr/sdk/server` (voir l'alias dans vite.config.ts) : mêmes noms, mais les données viennent de
- * Postgres (store.ts) et la connexion de session.ts. Les fichiers serveur de l'appli n'ont pas changé.
+ * Remplacement local de l'entrée serveur du SDK : les données viennent de Postgres (store.ts)
+ * et la connexion de session.ts. Les fichiers serveur de l'appli n'ont pas changé.
  */
-import { ds as store } from './store.ts'
+import { ds as store, type StoreRecord } from './store.ts'
+import type { ds as sdkDs } from '#/vendor/softr/server.js'
 import {
   checkPassword,
   createSession,
@@ -56,7 +57,15 @@ function guarded(definition: any, builder: any): any {
   })
 }
 
-export const ds = {
+type ServerDataSource = Pick<
+  typeof sdkDs,
+  'list' | 'get' | 'export' | 'options' | 'choices' | 'delete'
+> & {
+  create: (...args: Parameters<typeof sdkDs.create>) => Promise<StoreRecord>
+  update: (...args: Parameters<typeof sdkDs.update>) => Promise<StoreRecord>
+}
+
+export const ds: ServerDataSource = {
   list: (d: any) => guarded(d, store.list(norm(d))),
   get: (d: any, args: { id: string }) => guarded(d, store.get(norm(d), args)),
   export: (d: any) => guarded(d, store.list(norm(d))),
@@ -70,11 +79,15 @@ export const ds = {
   },
   async create(d: any, args: any) {
     await guard(d)
-    return store.create(norm(d), args)
+    const record = await store.create(norm(d), args)
+    if (!record) throw new Error('L’enregistrement créé est introuvable.')
+    return record
   },
   async update(d: any, args: any) {
     await guard(d)
-    return store.update(norm(d), args)
+    const record = await store.update(norm(d), args)
+    if (!record) throw new Error('L’enregistrement modifié est introuvable.')
+    return record
   },
   async delete(d: any, args: any) {
     await guard(d)

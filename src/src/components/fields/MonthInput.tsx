@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import { FormattedDate, formatDate, useFormatting } from '@softr/sdk'
-import type { Formatting } from '@softr/sdk'
+import { FormattedDate, formatDate, useFormatting } from '#/vendor/softr/index.js'
+import type { Formatting } from '#/vendor/softr/index.js'
 import { CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { Button } from '#/components/ui/button.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#/components/ui/input-group.tsx'

@@ -12,8 +12,8 @@ import {
 } from 'recharts'
 import { Fragment, cloneElement, useEffect, useId, useState } from 'react'
 import type { ReactElement } from 'react'
-import { formatDate, useFormatting } from '@softr/sdk'
-import type { DateParts } from '@softr/sdk'
+import { formatDate, useFormatting } from '#/vendor/softr/index.js'
+import type { DateParts } from '#/vendor/softr/index.js'
 import {
   chartColorVar,
   ChartContainer,

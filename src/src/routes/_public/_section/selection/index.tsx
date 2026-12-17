@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { definePage, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import {
   SelectionPicker,
   type SelectionOption,

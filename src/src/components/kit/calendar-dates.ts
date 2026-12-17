@@ -1,5 +1,5 @@
 import type { EventInput } from '@fullcalendar/react'
-import type { Formatting } from '@softr/sdk'
+import type { Formatting } from '#/vendor/softr/index.js'
 import { fromZoned, zonedParts } from '#/components/fields/field-values.ts'
 
 /**

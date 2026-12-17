@@ -10,8 +10,8 @@ import {
   TemplateDemoBanner,
   useFormatting,
   DefaultErrorOverlay,
-} from '@softr/sdk'
-import type { SoftrContext } from '@softr/sdk'
+} from '#/vendor/softr/index.js'
+import type { SoftrContext } from '#/vendor/softr/index.js'
 
 import { APP_NAME } from '#/lib/app.ts'
 import { getAppContext } from '#/lib/app-context.ts'

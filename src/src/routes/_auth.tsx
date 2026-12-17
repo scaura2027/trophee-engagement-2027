@@ -5,7 +5,7 @@ import {
   definePage,
   guardRoute,
   pageHead,
-} from '@softr/sdk'
+} from '#/vendor/softr/index.js'
 import { APP_HOME } from '#/lib/app.ts'
 import { AUTH_OPTIONS } from '#/lib/app-context.ts'
 import { AuthShell } from '#/components/AuthShell.tsx'

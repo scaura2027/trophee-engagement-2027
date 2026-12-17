@@ -12,7 +12,7 @@ import {
   pageHead,
   formatNumber,
   useFormatting,
-} from '@softr/sdk'
+} from '#/vendor/softr/index.js'
 import { ActionsFormDialog, deleteRecord } from '#/components/ActionsForm.tsx'
 import type { ActionsFormValues } from '#/components/ActionsForm.tsx'
 import { toast } from 'sonner'

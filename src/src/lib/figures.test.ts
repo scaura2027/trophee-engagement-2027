@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Formatting } from '@softr/sdk'
+import type { Formatting } from '#/vendor/softr/index.js'
 import { fillBuckets, pivot, relativeTime } from './figures.ts'
 
 test('a trend starts at the first whole bucket of its window', () => {

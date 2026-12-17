@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactElement, ReactNode } from 'react'
-import { useFormatting } from '@softr/sdk'
+import { useFormatting } from '#/vendor/softr/index.js'
 import {
   Attachment,
   AttachmentContent,

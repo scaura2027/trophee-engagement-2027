@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { formatNumber, useFormatting } from '@softr/sdk'
+import { formatNumber, useFormatting } from '#/vendor/softr/index.js'
 import { cn } from '#/lib/utils.ts'
 import * as RechartsPrimitive from 'recharts'
 import type { TooltipValueType } from 'recharts'

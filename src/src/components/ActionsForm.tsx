@@ -3,8 +3,8 @@ import { useRouter } from '@tanstack/react-router'
 import { createServerFn, useServerFn } from '@tanstack/react-start'
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
-import { defineMutation, defineQuery } from '@softr/sdk'
-import { ds } from '@softr/sdk/server'
+import { defineMutation, defineQuery } from '#/vendor/softr/index.js'
+import { ds } from '#/server/sdk-server'
 import { toast } from 'sonner'
 import {
   AlertDialog,

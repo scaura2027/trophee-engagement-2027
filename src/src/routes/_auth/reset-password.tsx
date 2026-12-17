@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { z } from 'zod'
-import { definePage, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import {
   LinkExpiredCard,
   UserLimitCard,

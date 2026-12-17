@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { defineMutation, defineQuery } from '@softr/sdk'
-import { ds } from '@softr/sdk/server'
+import { defineMutation, defineQuery } from '#/vendor/softr/index.js'
+import { ds } from '#/server/sdk-server'
 import { fieldText } from '#/lib/field-text.ts'
 import {
   dateText,

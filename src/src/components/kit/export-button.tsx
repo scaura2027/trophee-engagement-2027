@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatNumber, useFormatting } from '@softr/sdk'
+import { formatNumber, useFormatting } from '#/vendor/softr/index.js'
 import { DownloadIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '#/components/ui/button.tsx'

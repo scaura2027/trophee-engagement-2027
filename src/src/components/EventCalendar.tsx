@@ -20,7 +20,7 @@ import {
   XIcon,
 } from 'lucide-react'
 import type { ReactElement } from 'react'
-import { useFormatting } from '@softr/sdk'
+import { useFormatting } from '#/vendor/softr/index.js'
 import { Button } from '#/components/ui/button.tsx'
 import { Card } from '#/components/ui/card.tsx'
 import {

@@ -1,4 +1,4 @@
-import { FormattedDate } from '@softr/sdk'
+import { FormattedDate } from '#/vendor/softr/index.js'
 import { Lock } from 'lucide-react'
 import { cn } from '#/lib/utils.ts'
 

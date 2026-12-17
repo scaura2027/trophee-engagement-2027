@@ -1,5 +1,5 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
-import { initialSoftrContext } from '@softr/sdk'
+import { initialSoftrContext } from '#/vendor/softr/index.js'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {

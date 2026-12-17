@@ -1,4 +1,4 @@
-import type { FileAttachment } from '@softr/sdk'
+import type { FileAttachment } from '#/vendor/softr/index.js'
 import { z } from 'zod'
 import { fieldText } from '#/lib/field-text.ts'
 

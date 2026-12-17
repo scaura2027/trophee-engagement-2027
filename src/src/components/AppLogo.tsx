@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { getLogo } from '@softr/sdk'
-import type { LogoFile } from '@softr/sdk'
-import { LogoIcon } from '@softr/sdk/logo-icon'
+import { getLogo } from '#/vendor/softr/index.js'
+import type { LogoFile } from '#/vendor/softr/index.js'
+import { LogoIcon } from '#/vendor/softr/logo-icon.js'
 import { APP_NAME } from '#/lib/app.ts'
 import { cn } from '#/lib/utils.ts'
 

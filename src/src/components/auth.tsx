@@ -8,8 +8,8 @@ import {
 import type { ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { createServerFn, useServerFn } from '@tanstack/react-start'
-import { toReturnPath, useAuthSettings } from '@softr/sdk'
-import { auth } from '@softr/sdk/server'
+import { toReturnPath, useAuthSettings } from '#/vendor/softr/index.js'
+import { auth } from '#/server/sdk-server'
 import { z } from 'zod'
 import { REGEXP_ONLY_DIGITS } from 'input-otp'
 import {

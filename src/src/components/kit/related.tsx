@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import type { ReactNode } from 'react'
-import { FormattedDate } from '@softr/sdk'
+import { FormattedDate } from '#/vendor/softr/index.js'
 import { toast } from 'sonner'
 import { ChoiceDot } from '#/components/kit/choice-dot.tsx'
 import { Person } from '#/components/kit/person.tsx'

@@ -1,5 +1,5 @@
 /**
- * Remplace @softr/sdk (defineQuery, defineMutation, ds) par Postgres (Neon), sans aucune dépendance :
+ * Implémente defineQuery, defineMutation et ds sur Postgres (Neon), sans dépendance de base de données :
  * la base est appelée par HTTP (protocole SQL de Neon) avec fetch.
  *
  * Une seule table `records` : une ligne par enregistrement, ses champs en JSON, indexés par l'identifiant

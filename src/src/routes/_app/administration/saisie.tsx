@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { definePage, guardRoute, pageHead } from '@softr/sdk'
+import { definePage, guardRoute, pageHead } from '#/vendor/softr/index.js'
 import { CircleCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { AttachmentInput } from '#/components/fields/AttachmentInput.tsx'
