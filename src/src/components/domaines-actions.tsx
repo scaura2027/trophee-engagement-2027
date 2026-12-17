@@ -1,6 +1,5 @@
 import { useEffect, useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { useFileUpload } from '@softr/sdk'
 import { AttachmentInput } from '#/components/fields/AttachmentInput.tsx'
 import { Badge } from '#/components/ui/badge.tsx'
 import { Button } from '#/components/ui/button.tsx'
@@ -9,6 +8,7 @@ import { Label } from '#/components/ui/label.tsx'
 import { Skeleton } from '#/components/ui/skeleton.tsx'
 import { Spinner } from '#/components/ui/spinner.tsx'
 import { Textarea } from '#/components/ui/textarea.tsx'
+import { useFileUpload } from '#/lib/use-file-upload.ts'
 import {
   domainesDepotCreate,
   loadDomaineActions,

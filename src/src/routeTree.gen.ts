@@ -19,8 +19,10 @@ import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthResetPasswordRouteImport } from './routes/_auth/reset-password'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicSectionRouteImport } from './routes/_public/_section'
+import { Route as ApiUploadRouteImport } from './routes/api.upload'
 import { Route as AppAdministrationIndexRouteImport } from './routes/_app/administration/index'
 import { Route as AppAdministrationSaisieRouteImport } from './routes/_app/administration/saisie'
+import { Route as ApiFichierIdRouteImport } from './routes/api.fichier.$id'
 import { Route as AppAdministrationActionsIndexRouteImport } from './routes/_app/administration/actions/index'
 import { Route as AppAdministrationClubsIndexRouteImport } from './routes/_app/administration/clubs/index'
 import { Route as AppAdministrationManifestationsIndexRouteImport } from './routes/_app/administration/manifestations/index'
@@ -76,6 +78,11 @@ const PublicSectionRoute = PublicSectionRouteImport.update({
   id: '/_section',
   getParentRoute: () => PublicRoute,
 } as any)
+const ApiUploadRoute = ApiUploadRouteImport.update({
+  id: '/api/upload',
+  path: '/api/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppAdministrationIndexRoute = AppAdministrationIndexRouteImport.update({
   id: '/administration/',
   path: '/administration/',
@@ -85,6 +92,11 @@ const AppAdministrationSaisieRoute = AppAdministrationSaisieRouteImport.update({
   id: '/administration/saisie',
   path: '/administration/saisie',
   getParentRoute: () => AppRoute,
+} as any)
+const ApiFichierIdRoute = ApiFichierIdRouteImport.update({
+  id: '/api/fichier/$id',
+  path: '/api/fichier/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppAdministrationActionsIndexRoute =
   AppAdministrationActionsIndexRouteImport.update({
@@ -142,7 +154,9 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/reset-password': typeof AuthResetPasswordRoute
+  '/api/upload': typeof ApiUploadRoute
   '/administration/saisie': typeof AppAdministrationSaisieRoute
+  '/api/fichier/$id': typeof ApiFichierIdRoute
   '/administration/': typeof AppAdministrationIndexRoute
   '/domaines/$slug': typeof PublicSectionDomainesSlugRoute
   '/administration/actions/': typeof AppAdministrationActionsIndexRoute
@@ -160,7 +174,9 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/reset-password': typeof AuthResetPasswordRoute
+  '/api/upload': typeof ApiUploadRoute
   '/administration/saisie': typeof AppAdministrationSaisieRoute
+  '/api/fichier/$id': typeof ApiFichierIdRoute
   '/administration': typeof AppAdministrationIndexRoute
   '/domaines/$slug': typeof PublicSectionDomainesSlugRoute
   '/administration/actions': typeof AppAdministrationActionsIndexRoute
@@ -182,8 +198,10 @@ export interface FileRoutesById {
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/reset-password': typeof AuthResetPasswordRoute
   '/_public/_section': typeof PublicSectionRouteWithChildren
+  '/api/upload': typeof ApiUploadRoute
   '/_public/': typeof PublicIndexRoute
   '/_app/administration/saisie': typeof AppAdministrationSaisieRoute
+  '/api/fichier/$id': typeof ApiFichierIdRoute
   '/_app/administration/': typeof AppAdministrationIndexRoute
   '/_public/_section/domaines/$slug': typeof PublicSectionDomainesSlugRoute
   '/_app/administration/actions/': typeof AppAdministrationActionsIndexRoute
@@ -203,7 +221,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/reset-password'
+    | '/api/upload'
     | '/administration/saisie'
+    | '/api/fichier/$id'
     | '/administration/'
     | '/domaines/$slug'
     | '/administration/actions/'
@@ -221,7 +241,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/reset-password'
+    | '/api/upload'
     | '/administration/saisie'
+    | '/api/fichier/$id'
     | '/administration'
     | '/domaines/$slug'
     | '/administration/actions'
@@ -242,8 +264,10 @@ export interface FileRouteTypes {
     | '/_auth/login'
     | '/_auth/reset-password'
     | '/_public/_section'
+    | '/api/upload'
     | '/_public/'
     | '/_app/administration/saisie'
+    | '/api/fichier/$id'
     | '/_app/administration/'
     | '/_public/_section/domaines/$slug'
     | '/_app/administration/actions/'
@@ -261,6 +285,8 @@ export interface RootRouteChildren {
   PublicRoute: typeof PublicRouteWithChildren
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiUploadRoute: typeof ApiUploadRoute
+  ApiFichierIdRoute: typeof ApiFichierIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -335,6 +361,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicSectionRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/api/upload': {
+      id: '/api/upload'
+      path: '/api/upload'
+      fullPath: '/api/upload'
+      preLoaderRoute: typeof ApiUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/administration/': {
       id: '/_app/administration/'
       path: '/administration'
@@ -348,6 +381,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/administration/saisie'
       preLoaderRoute: typeof AppAdministrationSaisieRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/api/fichier/$id': {
+      id: '/api/fichier/$id'
+      path: '/api/fichier/$id'
+      fullPath: '/api/fichier/$id'
+      preLoaderRoute: typeof ApiFichierIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/administration/actions/': {
       id: '/_app/administration/actions/'
@@ -480,6 +520,8 @@ const rootRouteChildren: RootRouteChildren = {
   PublicRoute: PublicRouteWithChildren,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiUploadRoute: ApiUploadRoute,
+  ApiFichierIdRoute: ApiFichierIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

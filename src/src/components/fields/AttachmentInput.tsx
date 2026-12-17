@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
-import type { FileItem, useFileUpload } from '@softr/sdk'
+import type { FileItem } from '@softr/sdk'
 import { CircleAlert, Plus, Upload, X } from 'lucide-react'
 import {
   Attachment,
@@ -14,6 +14,7 @@ import {
 } from '#/components/ui/attachment.tsx'
 import { Button } from '#/components/ui/button.tsx'
 import { Spinner } from '#/components/ui/spinner.tsx'
+import type { useFileUpload } from '#/lib/use-file-upload.ts'
 import { cn } from '#/lib/utils.ts'
 import { KindIcon } from './file-icons.tsx'
 import { extensionOf, isImage } from './files.ts'

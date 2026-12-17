@@ -147,12 +147,12 @@ export const workflow = unavailable('workflow')
 export const recordImage = unavailable('recordImage')
 export const upload = unavailable('upload')
 
-export const robotsTxt = (..._args: unknown[]) =>
+export const robotsTxt = (..._args: unknown[]) => () =>
   new Response('User-agent: *\nAllow: /\nDisallow: /administration\n', {
     headers: { 'content-type': 'text/plain; charset=utf-8' },
   })
 
-export const sitemapXml = async (..._args: unknown[]) =>
+export const sitemapXml = (..._args: unknown[]) => async () =>
   new Response(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
     { headers: { 'content-type': 'application/xml; charset=utf-8' } },
